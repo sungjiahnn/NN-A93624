@@ -30,19 +30,20 @@ addpath(genpath('.'))
 Install time on a normal desktop computer: under a minute, once MATLAB is installed.
 
 ## Demo
-`Figure 9/OxygenIVLevtreatmentWS1.xlsx` holds the vessel-level intravascular pO2 traces for the levetiracetam experiment and serves as the demonstration dataset (392 rows, 90 time points per trace).
 
-From the `Figure 9` folder, run `OEF_traces_by_genotype_treatment.m`. It should print
+Two demonstrations are included, so the code can be checked with either MATLAB or R.
+
+**MATLAB — Figure 9.** `Figure 9/OxygenIVLevtreatmentWS1.xlsx` holds the vessel-level intravascular pO2 traces for the levetiracetam experiment (392 rows, 90 time points per trace). From the `Figure 9` folder, run `OEF_traces_by_genotype_treatment.m`. It should print
 
 ```
 Loaded 392 rows, 90 timepoints.
 27 unique (mouse, treatment) combinations.
 ```
 
-and write `SourceData_OEF_perMouse.csv`, `SourceData_pO2_arteriole_perMouse.csv`, `SourceData_pO2_venule_perMouse.csv` and `OEF_stats_summary.csv`, together with the trace and epoch figures. These per-mouse values are the ones deposited as
-source data for Figure 9.
+and write `SourceData_OEF_perMouse.csv` and the other per-mouse tables, which are the values deposited as source data for Figure 9. Run time: under a minute.
 
-Run time: under a minute.
+**R — Extended Data Figure 3.** `Extended Data Figure 3/HomeCage/` holds the HomeCageScan exports and `meta_Master_HomeScan.xlsx`. Run `HomeCageScan_randomforest.R` from that folder; it writes the `SourceData_EDFig3f/3g/3h` tables and the corresponding plots. Run time: 2 minutes, on a Linux workstation (Ubuntu 24.04.5 LTS, x86_64, R 4.6.0), with the cross-validation running on the 4 cores set in the script. Most of that time is spent on the 500 random-forest permutations and the
+repeated cross-validation. 
 
 ## Repository layout
 Scripts are organised in one folder per figure. Scripts that read image stacks require the raw imaging data and cannot be run from the deposit; the rest read exported measurement files (`.csv`, `.xlsx`, `.mat`) as the demo, and most prompt for their input files rather than using fixed paths.
