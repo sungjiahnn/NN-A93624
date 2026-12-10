@@ -3,7 +3,8 @@ if (!require("pacman")) install.packages("pacman")
 pacman::p_load(pzfx,readxl,stats,rstatix,magrittr,ggpubr,ggsci,patchwork,caret,
                RColorBrewer, lubridate, data.table,ggplotify,ComplexHeatmap,tidyverse)
 ncores = parallel::detectCores()/2
-data.dir <- "/media/zucca/UserFolder/sungji/PS19/Homescan"
+# set to the folder with the *_homescan.xlsx files and meta_Master_HomeScan.xlsx
+data.dir <- "."
 setwd(data.dir)
 
 ### Set Parameters !!!! ################################################
