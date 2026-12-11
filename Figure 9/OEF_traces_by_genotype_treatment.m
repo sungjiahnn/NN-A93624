@@ -234,21 +234,17 @@ end
 
 fprintf('\n-- Epoch metrics extracted for %d mouse-treatments --\n', nRows);
 
-% Bonferroni correction across raw-OEF epoch plots:
-% 3 epochs (baseline / stim / recovery) x 4 pairwise comparisons = 12 tests
-bonfN_raw = 3 * 4;
-
 statsAll = table();
 
 % Fig 5: Baseline OEF (raw, per group)
 statsAll = [statsAll; plotMetricBox(baseline_OEF, mouse_geno, mouse_trt, mouse_id, groups, ...
     sprintf('Baseline OEF (%g to %g s, pre-stim)', baselineWin(1), baselineWin(2)), ...
-    'Baseline OEF', bonfN_raw)];
+    'Baseline OEF')];
 
 % Fig 6: Stim OEF (raw mean, per group)
 statsAll = [statsAll; plotMetricBox(stim_OEF, mouse_geno, mouse_trt, mouse_id, groups, ...
     sprintf('Stim OEF (mean, %g-%g s)', stimWin(1), stimWin(2)), ...
-    'Stim OEF (mean)', bonfN_raw)];
+    'Stim OEF (mean)')];
 
 % Fig 7: Stim Δ OEF (stim minus baseline, per mouse)
 statsAll = [statsAll; plotMetricBox(stim_dOEF, mouse_geno, mouse_trt, mouse_id, groups, ...
@@ -258,7 +254,7 @@ statsAll = [statsAll; plotMetricBox(stim_dOEF, mouse_geno, mouse_trt, mouse_id, 
 % Fig 8: Recovery OEF (raw mean)
 statsAll = [statsAll; plotMetricBox(recovery_OEF, mouse_geno, mouse_trt, mouse_id, groups, ...
     sprintf('Recovery OEF (mean, %g-%g s)', recoveryWin(1), recoveryWin(2)), ...
-    'Recovery OEF (mean)', bonfN_raw)];
+    'Recovery OEF (mean)')];
 
 % Fig 9: Recovery Δ OEF (recovery minus baseline, per mouse)
 statsAll = [statsAll; plotMetricBox(recovery_dOEF, mouse_geno, mouse_trt, mouse_id, groups, ...
@@ -396,7 +392,7 @@ function s = hillSat(pO2, n, K)
     s = (pO2.^n) ./ (pO2.^n + K.^n);
 end
 
-function S = plotMetricBox(vals, mouse_geno, mouse_trt, mouse_id, groups, ttl, ylab, ~)
+function S = plotMetricBox(vals, mouse_geno, mouse_trt, mouse_id, groups, ttl, ylab)
 % Box + dots for one epoch metric, 4 groups (WT-sal, WT-lev, PS19-sal, PS19-lev).
 % Stats: LME y ~ genotype * treatment + (1|mouse), Satterthwaite df.
 %   - genotype / treatment / interaction P printed in the top-left of the plot
